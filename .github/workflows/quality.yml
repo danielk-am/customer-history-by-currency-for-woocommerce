@@ -7,9 +7,22 @@ on:
 permissions:
   contents: read
 jobs:
-  qa:
-    uses: danielk-am/wp-plugin-qa/.github/workflows/plugin-qa.yml@main
+  static:
+    uses: danielk-am/wp-plugin-qa/.github/workflows/static.yml@main
     with:
       slug: customer-history-by-currency-for-woocommerce
       main-file: alkamy-customer-history-by-currency-for-woocommerce.php
       woo: true
+  runtime:
+    needs: static
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - hpos: 'yes'
+          - hpos: 'no'
+    uses: danielk-am/wp-plugin-qa/.github/workflows/runtime.yml@main
+    with:
+      slug: customer-history-by-currency-for-woocommerce
+      woo: true
+      hpos: ${{ matrix.hpos }}

@@ -1,0 +1,15 @@
+name: Plugin QA
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    uses: danielk-am/wp-plugin-qa/.github/workflows/plugin-qa.yml@main
+    with:
+      slug: customer-history-by-currency-for-woocommerce
+      main-file: alkamy-customer-history-by-currency-for-woocommerce.php
+      woo: true

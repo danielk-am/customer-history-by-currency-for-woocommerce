@@ -485,7 +485,10 @@ class CustomerHistoryTest extends WC_Unit_Test_Case {
 		$xpath = self::xpath( $html );
 		$rows  = array();
 
-		foreach ( $xpath->query( '//*[' . self::has_class( $class_name ) . ']//*[@data-currency]' ) as $row ) {
+		// Pre-11.4: this plugin renders [data-currency] rows inside .$class_name.
+		// 11.4+: WooCommerce renders [data-currency] rows wrapping .$class_name and this plugin stands down.
+		$query = '//*[' . self::has_class( $class_name ) . ']//*[@data-currency] | //*[@data-currency][.//*[' . self::has_class( $class_name ) . ']]';
+		foreach ( $xpath->query( $query ) as $row ) {
 			$rows[ $row->getAttribute( 'data-currency' ) ] = $xpath->evaluate( 'normalize-space(.)', $row );
 		}
 
